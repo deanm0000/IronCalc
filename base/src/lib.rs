@@ -65,3 +65,5 @@ pub use user_model::BorderArea;
 pub use user_model::ClipboardData;
 pub use user_model::UserModel;
 pub use utils::get_all_timezones;
+
+pub use functions::generate_uuid;

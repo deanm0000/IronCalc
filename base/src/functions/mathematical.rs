@@ -47,6 +47,30 @@ pub fn random() -> f64 {
     Math::random()
 }
 
+pub fn generate_uuid() -> String {
+    let r1 = random().to_bits();
+    let r2 = random().to_bits();
+    let r3 = random().to_bits();
+    let mut bytes = [0u8; 16];
+    let b1 = r1.to_be_bytes();
+    let b2 = r2.to_be_bytes();
+    let b3 = r3.to_be_bytes();
+    bytes[0..4].copy_from_slice(&b1[0..4]);
+    bytes[4..8].copy_from_slice(&b1[4..8]);
+    bytes[8..12].copy_from_slice(&b2[0..4]);
+    bytes[12..16].copy_from_slice(&b3[0..4]);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    format!(
+        "{:02X}{:02X}{:02X}{:02X}-{:02X}{:02X}-{:02X}{:02X}-{:02X}{:02X}-{:02X}{:02X}{:02X}{:02X}{:02X}{:02X}",
+        bytes[0], bytes[1], bytes[2], bytes[3],
+        bytes[4], bytes[5],
+        bytes[6], bytes[7],
+        bytes[8], bytes[9],
+        bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]
+    )
+}
+
 impl<'a> Model<'a> {
     pub(crate) fn fn_min(&mut self, args: &[Node], cell: CellReferenceIndex) -> CalcResult {
         let mut result = f64::NAN;

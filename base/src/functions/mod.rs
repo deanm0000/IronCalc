@@ -27,6 +27,7 @@ mod text_util;
 pub(crate) mod util;
 mod xlookup;
 
+pub use mathematical::generate_uuid;
 /// List of all implemented functions
 #[derive(PartialEq, Clone, Debug)]
 pub enum Function {
@@ -2018,6 +2019,19 @@ mod tests {
         io::{BufRead, BufReader},
     };
 
+    use uuid::Uuid;
+
+    use crate::functions::mathematical::generate_uuid;
+
+    #[test]
+    fn test_uuids() {
+        use Uuid;
+        for _ in 0..100 {
+            let generated = generate_uuid();
+            let result = Uuid::parse_str(&generated);
+            assert!(result.is_ok(), "uuid parse failed for {}", generated);
+        }
+    }
     #[test]
     fn function_iterator() {
         // This checks that the number of functions in the enum is the same
